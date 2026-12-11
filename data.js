@@ -227,7 +227,6 @@ window.SITE = {
      type: "work" | "education" | "community" | "training"
      --------------------------------------------------------------- */
   timeline: [
-    { type: "work", date: "Aug 2026 — Present", title: "Business Development Officer", org: "Allied Bank Limited", desc: "Currently serving as a Business Development Officer at Allied Bank Limited." },
     { type: "training", date: "June 2026 — Present", title: "IT & Digital Skills Program", org: "Apna Kamao Pakistan", desc: "Specialising in E-commerce Operations, with practical learning in Meta Ads, TikTok Ads and Digital Marketing." },
     { type: "community", date: "Ambassador", title: "Apna Kamao Ambassador", org: "Faisalabad", desc: "Selected to raise awareness among Faisalabad's youth about digital skills, online earning, IT education and digital career pathways." },
     { type: "community", date: "Community", title: "Community & Development Engagement", org: "Lincoln Corner & NGO initiatives", desc: "Took part in educational and development-focused community activities associated with Lincoln Corner and NGO initiatives." },
