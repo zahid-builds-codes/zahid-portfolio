@@ -533,10 +533,17 @@
         var cx = pr.left + pr.width / 2 - cr.left, cy = pr.top + pr.height * 0.45 - cr.top;
         baseX = (cx / w) * 2 * halfW - halfW;
         baseY = halfH - (cy / h) * 2 * halfH;
-        // core radius ≈ 0.62 × portrait width, so the photo sits inside the rings
-        group.scale.setScalar(Math.max(0.5, (pr.width * unitsPerPx * 0.62) / 1.7));
+        // core radius ≈ 0.62 × portrait width (0.5 on small screens, so the rings
+        // frame the photo instead of cutting across the text below it)
+        var factor = w > 900 ? 0.62 : 0.5;
+        group.scale.setScalar(Math.max(0.3, (pr.width * unitsPerPx * factor) / 1.7));
       }
-      wire.material.opacity = w > 900 ? 0.75 : 0.45;
+      var small = w <= 900;
+      wire.material.opacity = small ? 0.5 : 0.75;
+      shell.visible = !small;
+      ring2.visible = !small;
+      points.material.opacity = small ? 0.35 : 0.55;
+      floaters.forEach(function (m, i) { m.visible = !small || i % 2 === 0; });
     }
     resize();
     setTimeout(resize, 1800); // re-measure after the portrait's entrance animation and font load
