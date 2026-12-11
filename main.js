@@ -197,6 +197,12 @@
       var on = t.getAttribute("data-id") === id;
       t.classList.toggle("is-active", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
+      // On narrow screens the tab row scrolls sideways: bring the chosen tab into view (row only, not the page)
+      if (on && t.parentElement && t.parentElement.scrollWidth > t.parentElement.clientWidth) {
+        var row = t.parentElement;
+        var dx = t.getBoundingClientRect().left - row.getBoundingClientRect().left;
+        row.scrollTo({ left: row.scrollLeft + dx - (row.clientWidth - t.offsetWidth) / 2, behavior: instant ? "auto" : "smooth" });
+      }
     });
     var c = p.case;
     var html =

@@ -396,7 +396,8 @@ body.is-ready .hero__meta { opacity: 1; transform: none; }
 .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; perspective: 1600px; }
 .project {
   position: relative; border-radius: 26px; background: var(--bg-2); border: 1px solid var(--border); overflow: hidden;
-  transform-style: preserve-3d; transition: border-color .4s, opacity .5s var(--ease), transform .6s var(--ease);
+  /* flat (not preserve-3d): with overflow:hidden, 3D children stop receiving clicks */
+  transition: border-color .4s, opacity .5s var(--ease), transform .6s var(--ease);
   display: flex; flex-direction: column;
 }
 .project.is-hidden { display: none; }
@@ -415,7 +416,7 @@ body.is-ready .hero__meta { opacity: 1; transform: none; }
   background: rgba(10,11,13,0.7); border: 1px solid rgba(198,255,61,0.35); color: var(--lime); backdrop-filter: blur(8px);
 }
 .project__cat { position: absolute; top: 16px; right: 16px; z-index: 2; font-family: var(--mono); font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.project__body { padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; transform: translateZ(30px); }
+.project__body { padding: 24px 24px 26px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .project__body h3 { font-family: var(--display); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
 .project__body p { color: var(--muted); font-size: 0.93rem; }
 .project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
