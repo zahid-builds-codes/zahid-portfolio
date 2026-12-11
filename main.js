@@ -63,12 +63,25 @@
       '<rect x="90" y="84" width="110" height="10" rx="5" fill="#e8eae5" fill-opacity=".7"/><rect x="90" y="100" width="70" height="12" rx="6" fill="' + L + '"/>' +
       '<g class="float"><rect x="76" y="134" width="76" height="84" rx="8" fill="rgba(255,255,255,.06)"/><rect x="162" y="134" width="76" height="84" rx="8" fill="rgba(255,255,255,.06)"/><rect x="248" y="134" width="76" height="84" rx="8" fill="rgba(255,255,255,.06)"/></g>' +
       '<rect x="84" y="200" width="40" height="6" rx="3" fill="' + L + '" fill-opacity=".6"/><rect x="170" y="200" width="40" height="6" rx="3" fill="' + L + '" fill-opacity=".6"/><rect x="256" y="200" width="40" height="6" rx="3" fill="' + L + '" fill-opacity=".6"/>',
+    // Radar centred at (200,138). The sweep rotates around the radar's centre via
+    // SMIL (not CSS), so it can never drift off-centre.
     radar:
-      '<g transform="translate(200 140)"><circle r="100" fill="none" stroke="rgba(255,255,255,.12)"/><circle r="70" fill="none" stroke="rgba(255,255,255,.12)"/><circle r="40" fill="none" stroke="rgba(255,255,255,.12)"/>' +
-      '<path d="M-100 0H100M0-100V100" stroke="rgba(255,255,255,.08)"/>' +
-      '<g class="spin"><path d="M0 0L100 0A100 100 0 0 0 70.7 -70.7Z" fill="' + L + '" fill-opacity=".18"/><path d="M0 0L100 0" stroke="' + L + '" stroke-width="2"/></g>' +
-      '<circle cx="46" cy="-38" r="5" fill="' + L + '"/><circle cx="-60" cy="22" r="4" fill="#e8eae5"/><circle cx="20" cy="64" r="4" fill="#e8eae5"/><circle cx="-30" cy="-72" r="4" fill="#e8eae5"/></g>' +
-      '<g font-family="JetBrains Mono, monospace" font-size="9" fill="#9a9d98"><text x="252" y="98">gap found</text><text x="96" y="168">competitor A</text></g>',
+      '<defs><linearGradient id="gsweep" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="' + L + '" stop-opacity=".35"/><stop offset="1" stop-color="' + L + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<g transform="translate(200 138)">' +
+      '<circle r="100" fill="none" stroke="rgba(255,255,255,.14)"/><circle r="68" fill="none" stroke="rgba(255,255,255,.11)"/><circle r="36" fill="none" stroke="rgba(255,255,255,.09)"/>' +
+      '<path d="M-100 0H100M0-100V100" stroke="rgba(255,255,255,.07)"/>' +
+      '<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="6s" repeatCount="indefinite"/>' +
+      '<path d="M0 0L100 0A100 100 0 0 0 70.7 -70.7Z" fill="url(#gsweep)"/><path d="M0 0L100 0" stroke="' + L + '" stroke-width="2" stroke-linecap="round"/></g>' +
+      // competitors (white)
+      '<circle cx="-58" cy="-40" r="4.5" fill="#e8eae5"/><circle cx="-34" cy="60" r="4.5" fill="#e8eae5"/><circle cx="64" cy="44" r="4.5" fill="#e8eae5"/>' +
+      // the gap (lime, pulsing)
+      '<circle cx="50" cy="-56" r="5.5" fill="' + L + '"/>' +
+      '<circle cx="50" cy="-56" r="6" fill="none" stroke="' + L + '" stroke-width="1.5"><animate attributeName="r" values="6;16;6" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="2.4s" repeatCount="indefinite"/></circle>' +
+      '<circle r="3" fill="' + L + '"/>' +
+      "</g>" +
+      '<g font-family="JetBrains Mono, monospace" font-size="9" fill="#9a9d98">' +
+      '<text x="132" y="90" text-anchor="end">Brand A</text><text x="156" y="214" text-anchor="end">Brand B</text><text x="274" y="186">Brand C</text>' +
+      '<text x="266" y="72" fill="' + L + '" font-weight="500">GAP FOUND</text></g>',
     wave:
       '<rect x="150" y="24" width="100" height="228" rx="20" fill="#121418" stroke="rgba(255,255,255,.18)"/>' +
       '<g class="float"><circle cx="200" cy="122" r="26" fill="' + L + '" fill-opacity=".15" stroke="' + L + '"/><path d="M193 110v24l20-12z" fill="' + L + '"/></g>' +
@@ -80,7 +93,7 @@
     orbit:
       '<g transform="translate(200 138)"><circle r="92" fill="none" stroke="rgba(255,255,255,.12)" stroke-dasharray="4 6"/><circle r="56" fill="none" stroke="rgba(255,255,255,.1)"/>' +
       '<circle r="26" fill="' + L + '" fill-opacity=".18" stroke="' + L + '"/><text y="4" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="10" fill="' + L + '">BRAND</text>' +
-      '<g class="spin"><circle cx="92" cy="0" r="7" fill="' + L + '"/><circle cx="-92" cy="0" r="6" fill="#e8eae5"/><circle cx="0" cy="92" r="6" fill="#e8eae5"/><circle cx="0" cy="-92" r="6" fill="#e8eae5"/><circle cx="40" cy="40" r="4" fill="' + L + '" opacity=".7"/></g></g>' +
+      '<g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="18s" repeatCount="indefinite"/><circle cx="92" cy="0" r="7" fill="' + L + '"/><circle cx="-92" cy="0" r="6" fill="#e8eae5"/><circle cx="0" cy="92" r="6" fill="#e8eae5"/><circle cx="0" cy="-92" r="6" fill="#e8eae5"/><circle cx="40" cy="40" r="4" fill="' + L + '" opacity=".7"/></g></g>' +
       '<g font-family="JetBrains Mono, monospace" font-size="9" fill="#9a9d98"><text x="306" y="60">Paid</text><text x="56" y="60">Content</text><text x="306" y="230">Store</text><text x="56" y="230">Retention</text></g>',
   };
   var artSvg = function (type) { return '<svg class="art" viewBox="0 0 400 275" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (ART[type] || ART.orbit) + "</svg>"; };
