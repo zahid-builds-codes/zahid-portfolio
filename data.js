@@ -13,9 +13,10 @@ window.SITE = {
      whatsapp: "923001234567"   (country code + number, digits only)
      --------------------------------------------------------------- */
   contact: {
-    email: "",
-    linkedin: "",
-    whatsapp: "",
+    email: "shiekhzahid854@gmail.com",
+    linkedin: "https://www.linkedin.com/in/zahid-sharif-851443250",
+    whatsapp: "923447722029", // 0344-7722029 in international format (92 = Pakistan)
+    whatsappMessage: "Hi Zahid, I came across your portfolio and would like to connect.",
     github: "",
   },
 

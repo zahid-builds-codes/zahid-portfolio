@@ -250,7 +250,12 @@
     return [
       { key: "email", label: "Email", icon: "mail", value: c.email, href: c.email ? "mailto:" + c.email : "" },
       { key: "linkedin", label: "LinkedIn", icon: "linkedin", value: c.linkedin ? c.linkedin.replace(/^https?:\/\/(www\.)?/, "") : "", href: c.linkedin },
-      { key: "whatsapp", label: "WhatsApp", icon: "whatsapp", value: wa ? "+" + wa : "", href: wa ? "https://wa.me/" + wa : "" },
+      {
+        key: "whatsapp", label: "WhatsApp", icon: "whatsapp",
+        value: wa ? "+" + wa.slice(0, 2) + " " + wa.slice(2, 5) + " " + wa.slice(5) : "",
+        // wa.me opens a chat with this number (app on phones, WhatsApp Web on desktop), greeting pre-typed
+        href: wa ? "https://wa.me/" + wa + (c.whatsappMessage ? "?text=" + encodeURIComponent(c.whatsappMessage) : "") : "",
+      },
     ];
   }
   function renderContact() {
