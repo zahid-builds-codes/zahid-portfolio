@@ -503,17 +503,30 @@
     var l2 = new THREE.PointLight(0x6c8cff, 1.4, 30); l2.position.set(-5, -2, 3); scene.add(l2);
     var dl = new THREE.DirectionalLight(0xffffff, 0.5); dl.position.set(0, 5, 5); scene.add(dl);
 
+    // Centre the 3D object behind the portrait so the rings orbit Zahid's photo
     var baseX = 0, baseY = 0;
+    var portraitEl = document.getElementById("heroPortrait");
     function resize() {
       var w = canvas.clientWidth, h = canvas.clientHeight;
       if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      if (w > 900) { baseX = 3.3; baseY = 0.1; group.scale.setScalar(1); wire.material.opacity = 0.75; }
-      else { baseX = 0; baseY = 1.6; group.scale.setScalar(0.72); wire.material.opacity = 0.4; }
+      var halfH = camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
+      var halfW = halfH * camera.aspect;
+      var unitsPerPx = (halfH * 2) / h;
+      if (portraitEl) {
+        var cr = canvas.getBoundingClientRect(), pr = portraitEl.getBoundingClientRect();
+        var cx = pr.left + pr.width / 2 - cr.left, cy = pr.top + pr.height * 0.45 - cr.top;
+        baseX = (cx / w) * 2 * halfW - halfW;
+        baseY = halfH - (cy / h) * 2 * halfH;
+        // core radius ≈ 0.62 × portrait width, so the photo sits inside the rings
+        group.scale.setScalar(Math.max(0.5, (pr.width * unitsPerPx * 0.62) / 1.7));
+      }
+      wire.material.opacity = w > 900 ? 0.75 : 0.45;
     }
     resize();
+    setTimeout(resize, 1800); // re-measure after the portrait's entrance animation and font load
     window.addEventListener("resize", resize);
 
     var target = { x: 0, y: 0 }, mouse = { x: 0, y: 0 };
@@ -549,9 +562,8 @@
       points.rotation.y = t * 0.015 + mouse.x * 0.15;
       points.rotation.x = mouse.y * 0.08;
 
-      var scrollP = Math.min(window.scrollY / innerHeight, 1.2);
-      group.position.x = baseX + mouse.x * 0.6;
-      group.position.y = baseY - mouse.y * 0.4 + scrollP * 1.6;
+      group.position.x = baseX + mouse.x * 0.35;
+      group.position.y = baseY - mouse.y * 0.25;
       group.rotation.y = mouse.x * 0.5;
       group.rotation.x = mouse.y * 0.3;
       camera.position.x = mouse.x * 0.5;
