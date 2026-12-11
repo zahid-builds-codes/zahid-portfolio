@@ -576,6 +576,12 @@ a.contact-link:hover { border-color: var(--lime); background: rgba(198,255,61,0.
   .hero__role { line-height: 1.9; }
   .hero__ctas { justify-content: center; margin-top: 4px; }
   .hero__scroll { display: none; }
+
+  /* About card: tags sit in a tidy row under the card instead of floating over it */
+  .about__visual { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .about__visual .ir-card { flex: 1 1 100%; }
+  .about__visual .float-chip { position: static; animation: none; margin-top: 6px; padding: 8px 14px; font-size: 0.78rem; white-space: nowrap; }
+  .about__visual .float-chip.mono { font-size: 0.68rem; }
   .about__grid, .contact__grid, .section-head--row { grid-template-columns: 1fr; }
   .cases__wrap { grid-template-columns: 1fr; }
   .cases__tabs { position: static; display: flex; overflow-x: auto; gap: 8px; padding-bottom: 6px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
